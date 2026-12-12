@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-vertex index is allowed. It cannot witness the seven-cycle condition because there is no vertex at which such a cycle could start.",
+      "clause": "graph-domain",
+      "conclusion": "The conjecture excludes a witness graph in the full finite domain. Relabeling preserves adjacency, sets and their cardinalities, and cycle lengths.",
+      "definitions": "The finite vertex type supplies the finite domain. Simple graph adjacency is symmetric and irreflexive, with one edge for each unordered adjacent pair.",
+      "dependencies": "Mathlib supplies the simple graph and finite index types. Section Two supplies the graph convention.",
+      "hypotheses": "The graph domain applies before connectedness, well-ve-coveredness, the degree bound and exact girth are tested.",
+      "nonvacuity": "Graphs of every finite order are included, and testing exact girth seven requires actual vertices.",
+      "quantifiers": "The outer binders range over every natural number and every simple graph on that many labeled vertices. Any finite vertex set admits such a labeling.",
+      "scope_and_credit": "The convention comes from the preliminaries of Büyükçolak and Kuenzel and governs all of Conjecture Five dot Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph with a seven-cycle in one component may still be disconnected, so the cycle condition does not enforce connectedness.",
+      "clause": "connected",
+      "conclusion": "The claim forbids a connected witness satisfying the remaining properties at once.",
+      "definitions": "The predicate expresses that the graph is nonempty and every two vertices are joined by a walk.",
+      "dependencies": "Mathlib supplies simple graph connectedness, which corresponds to the explicit connectedness condition in the source sentence.",
+      "hypotheses": "Connectedness, well-ve-coveredness, the degree bound and exact girth must all hold in a witness graph.",
+      "nonvacuity": "The seven-cycle ensures a nonempty vertex set. Connectedness additionally puts every vertex in the component containing the cycle.",
+      "quantifiers": "Connectedness is required of the same arbitrary graph as the other three properties in the negated conjunction.",
+      "scope_and_credit": "Büyükçolak and Kuenzel state this restriction in Conjecture Five dot Six on printed page twenty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either endpoint may itself be a witness. Symmetric adjacency means the two endpoint orders impose equivalent conditions.",
+      "clause": "ve-domination",
+      "conclusion": "The candidate is vertex-edge dominating exactly when it supplies such a witness for every edge.",
+      "definitions": "A closed neighborhood contains the vertex itself and its neighbors. A nonempty intersection with the union is expressed by the membership witness.",
+      "dependencies": "Adjacency and finite set membership encode the edge domination definition on printed page four.",
+      "hypotheses": "The implication is tested for each edge, and a witness is selected from the set separately for each edge.",
+      "nonvacuity": "The seven-cycle supplies edges, so the empty selection cannot dominate every edge in a candidate graph.",
+      "quantifiers": "Every adjacent pair of endpoints must have a witness from the selected set in the closed neighborhood of at least one endpoint.",
+      "scope_and_credit": "The paper traces vertex-edge domination to Peters and uses the established notion in the present conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subset test allows the full candidate itself and excludes every proper dominating subset.",
+      "clause": "independent-minimal",
+      "conclusion": "The predicate selects the inclusion-minimal independent vertex-edge dominating sets used in the paper.",
+      "definitions": "Independence excludes adjacency between distinct selected vertices. Inclusion minimality excludes a proper vertex-edge dominating subset.",
+      "dependencies": "Mathlib supplies independence and finite set inclusion. Printed page four supplies the minimality condition.",
+      "hypotheses": "The candidate must dominate every edge. Its subsets inherit independence, so the subset test only needs to check domination.",
+      "nonvacuity": "A maximal independent set dominates every vertex. In a finite graph it contains an inclusion-minimal dominating set for the edges that remains independent.",
+      "quantifiers": "For each candidate set Lean checks independence, domination and equality of every dominating subset with the candidate.",
+      "scope_and_credit": "This clause uses the paper’s definition of minimality with respect to set inclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same set may serve as both arguments. Distinct qualifying sets must also have equal sizes.",
+      "clause": "equal-cardinalities",
+      "conclusion": "Lean equates the two cardinalities, expressing the common-size property from the preliminaries.",
+      "definitions": "Well-ve-coveredness requires equal cardinalities throughout the class of inclusion-minimal independent vertex-edge dominating sets.",
+      "dependencies": "The clause uses the preceding local predicate and finite cardinality. Efficient domination is unnecessary for the definition.",
+      "hypotheses": "Both candidate sets must satisfy independence and inclusion-minimal vertex-edge domination in the same graph.",
+      "nonvacuity": "Minimizing vertex-edge domination inside a maximal independent set ensures that this class is nonempty in a finite graph.",
+      "quantifiers": "The binders compare any two finite sets whenever both satisfy the same minimal independent domination predicate.",
+      "scope_and_credit": "The paper credits Boutrig, Chellali and Meddah for well-ve-coveredness and distinguishes it from well-ve-domination.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex with exactly three neighbors qualifies. Repeating neighbors cannot witness the bound.",
+      "clause": "minimum-degree",
+      "conclusion": "On a nonempty finite graph the pointwise condition is equivalent to minimum degree at least three.",
+      "definitions": "In a finite simple graph a vertex degree is the size of its open neighborhood. Three distinct neighbors give the pointwise lower bound.",
+      "dependencies": "Simple graph adjacency and distinctness represent the degree convention on printed pages three and four.",
+      "hypotheses": "All vertices satisfy the lower bound, including those outside a seven-cycle and those of degree greater than three.",
+      "nonvacuity": "The cycle clause supplies a vertex, so the minimum degree is taken over a nonempty set of vertex degrees.",
+      "quantifiers": "For every vertex, three neighbors are existentially selected and each of the three pairs of selections must be distinct.",
+      "scope_and_credit": "The threshold of three belongs to Conjecture Five dot Six. Conjecture Five dot Five has threshold two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A forest fails the existence condition, consistent with infinite girth. A seven-cycle together with a shorter cycle fails the universal condition.",
+      "clause": "exact-girth",
+      "conclusion": "The two conditions express exact girth seven and allow cycles longer than seven.",
+      "definitions": "The Mathlib cycle predicate singles out actual cycles among closed walks. Walk length counts edges, and girth is the shortest cycle length.",
+      "dependencies": "The clause uses Mathlib cycles and walk length and the paper’s shortest-cycle definition on printed page four.",
+      "hypotheses": "A possible witness graph must contain a seven-cycle and exclude every cycle shorter than seven.",
+      "nonvacuity": "A genuine seven-cycle is required. The zero-length closed walk cannot provide a witness.",
+      "quantifiers": "Some closed walk is a cycle of length seven. For every natural length below seven there must be no cycle of that length.",
+      "scope_and_credit": "The authors propose the equality case on page twenty and establish the preceding bound in Theorem Three dot Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper bound of seven allows equality. The bipartite results cover only graphs under their separate restriction.",
+      "clause": "nonexistence",
+      "conclusion": "Proving the target establishes nonexistence. Disproving it establishes the existence of a graph satisfying every property.",
+      "definitions": "The four properties are connectedness, well-ve-coveredness, the degree lower bound and exact girth as expressed by the two cycle conditions.",
+      "dependencies": "The statement is self contained over Mathlib. The paper’s upper bound explains the equality case left open.",
+      "hypotheses": "The original sentence places all four conditions on one graph, and Lean keeps them together under the same negation.",
+      "nonvacuity": "The cycle and degree conditions retain the unresolved equality case and require a graph with actual vertices and edges.",
+      "quantifiers": "For every finite graph the target negates one conjunction. A counterexample requires one graph satisfying all four properties.",
+      "scope_and_credit": "Yasemin Büyükçolak and Kirsti Kuenzel propose this claim. The upstream degree-two path result has a different scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "04b9f92f0558acd86b5796d87e75be6069e804813e8ea84f392dceb51833d9ef",
+  "repository": "lean4human/L4H-20261212-142329-7801-NoWellVECoveredGraphOfGirthSevenAndMinimumDegreeThree",
+  "reviewer_operation": "site-review-ogksa30Y0879VV2ArTpamX2OSEOytij7RpuCaZSCZHk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The conjecture on printed page twenty and the definitions on printed pages three and four account for all eight clauses. Both translations keep the finite simple undirected graph domain, connectedness, the independent and inclusion-minimal domination condition, the pairwise cardinality comparison, minimum degree at least three and exact girth seven. The frozen target negates their conjunction for every finite graph. The previous upper bound comes from Theorem Three dot Nine, and Conjecture Five dot Five raises a separate equality question.",
+  "source_digest": "4f2fb51cf5bc49c850bba0bad7e3e48c40375583878bc4601012bdf5129cd49b",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想问最小度至少为三的连通良好顶点－边覆盖图的围长一般上界能否从七降到六。"
         }
       },
+      "review": {
+        "boundary_cases": "The seven-cycle excludes forests and the empty graph. Longer cycles are allowed, and the degree bound allows vertices of degree exactly three.",
+        "correspondence": {
+          "conclusion": "The conjecture states that the conjunction of these properties is impossible for every finite simple undirected graph.",
+          "correspondence": "Finite labels represent every finite graph up to isomorphism. Edge witnesses, subset equality, cardinality equality, distinct neighbors and cycles preserve the respective conditions.",
+          "definitions": "The preliminaries define the graph domain, closed neighborhoods, vertex-edge domination, inclusion minimality, well-ve-coveredness through common cardinality, and girth as the shortest cycle length.",
+          "hypotheses": "A witness graph is connected and well-ve-covered, has at least three distinct neighbors at each vertex, has a seven-cycle and has no shorter cycle.",
+          "reviewer": "site-review-ogksa30Y0879VV2ArTpamX2OSEOytij7RpuCaZSCZHk",
+          "scope": "The target includes both subclasses distinguished in the paper’s table. The separate girth-eight conjecture has a different degree threshold and its own problem record.",
+          "source_statement": "Conjecture Five dot Six excludes a connected well-ve-covered graph of minimum degree at least three and girth exactly seven under the graph convention in Section Two."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines the other predicates locally. The written upper bound and fixed upstream path replacement explain the remaining proof scope.",
+        "domains": "The size runs over all natural numbers. Each graph uses that finite vertex type, and the selected sets are finite subsets of the same type.",
+        "evidence": {
+          "audit_sha256": "7074f62a609d1d099bbca0f586b28e81362c63c65dc4e16a5867affee43250c4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "04b9f92f0558acd86b5796d87e75be6069e804813e8ea84f392dceb51833d9ef"
+        },
+        "nonvacuity": "A witness would have actual vertices and edges. Minimizing edge domination inside a maximal independent set produces a qualifying set for the common-cardinality comparison.",
+        "preparer": "site-publication-471240338dffb597b20bcdbb303565bf891cae8c",
+        "reviewer": "site-review-ogksa30Y0879VV2ArTpamX2OSEOytij7RpuCaZSCZHk",
+        "source_sha256": "4f2fb51cf5bc49c850bba0bad7e3e48c40375583878bc4601012bdf5129cd49b",
+        "target_digest": "7ceb9176e9f26cecfbd943efa6c1e378886c0c1f81ae92859c4967f0fb7bde3b"
+      },
       "source": {
         "authors": [
           "Yasemin Büyükçolak",
@@ -35,7 +59,7 @@
         "revision": "471240338dffb597b20bcdbb303565bf891cae8c",
         "sha256": "4f2fb51cf5bc49c850bba0bad7e3e48c40375583878bc4601012bdf5129cd49b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7ceb9176e9f26cecfbd943efa6c1e378886c0c1f81ae92859c4967f0fb7bde3b"
     }
   }

@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "There is no finite, simple, undirected, connected well-ve-covered graph $G$",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "connected well-ve-covered graph $G$ with minimum degree $\\delta(G)\\ge 3$",
+      "id": "connected",
+      "lean_fragment": "  ¬ (G.Connected ∧ wellVECovered ∧ minimumDegreeAtLeastThree ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a vertex $v$, let $N_G[v]$ consist of $v$ and all its neighbors. A set $D\\subseteq V(G)$ is vertex-edge dominating if $D\\cap(N_G[a]\\cup N_G[b])\\ne\\varnothing$ for every edge $ab\\in E(G)$.",
+      "id": "ve-domination",
+      "lean_fragment": "  let veDominating (D : Finset (Fin n)) : Prop :=\n    ∀ u v : Fin n, G.Adj u v →\n      ∃ d ∈ D, (d = u ∨ G.Adj u d) ∨ (d = v ∨ G.Adj v d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex-edge dominating set is inclusion-minimal if none of its proper subsets is vertex-edge dominating. A set is independent if no two of its vertices are adjacent.",
+      "id": "independent-minimal",
+      "lean_fragment": "  let minimalIndependentVE (D : Finset (Fin n)) : Prop :=\n    G.IsIndepSet (D : Set (Fin n)) ∧ veDominating D ∧\n      ∀ E : Finset (Fin n), E ⊆ D → veDominating E → E = D",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is well-ve-covered if every two inclusion-minimal independent vertex-edge dominating sets have the same cardinality.",
+      "id": "equal-cardinalities",
+      "lean_fragment": "  let wellVECovered : Prop :=\n    ∀ D E : Finset (Fin n), minimalIndependentVE D → minimalIndependentVE E → D.card = E.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The condition $\\delta(G)\\ge 3$ means every vertex has at least three neighbors.",
+      "id": "minimum-degree",
+      "lean_fragment": "  let minimumDegreeAtLeastThree : Prop :=\n    ∀ v : Fin n, ∃ x y z : Fin n,\n      G.Adj v x ∧ G.Adj v y ∧ G.Adj v z ∧ x ≠ y ∧ x ≠ z ∧ y ≠ z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The condition $g(G)=7$ means there is a cycle of length seven and every cycle has length at least seven.",
+      "id": "exact-girth",
+      "lean_fragment": "  let hasCycleOfLength (k : ℕ) : Prop :=\n    ∃ v : Fin n, ∃ c : G.Walk v v, c.IsCycle ∧ c.length = k\n  ¬ (G.Connected ∧ wellVECovered ∧ minimumDegreeAtLeastThree ∧\n    hasCycleOfLength 7 ∧ ∀ k : ℕ, k < 7 → ¬ hasCycleOfLength k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is no finite, simple, undirected, connected well-ve-covered graph $G$ with minimum degree $\\delta(G)\\ge 3$ and girth $g(G)=7$.",
+      "id": "nonexistence",
+      "lean_fragment": "  ¬ (G.Connected ∧ wellVECovered ∧ minimumDegreeAtLeastThree ∧\n    hasCycleOfLength 7 ∧ ∀ k : ℕ, k < 7 → ¬ hasCycleOfLength k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-471240338dffb597b20bcdbb303565bf891cae8c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement excludes the equality case by requiring a cycle of length seven and excluding every shorter cycle. It expresses well-ve-coveredness through the common cardinality of inclusion-minimal independent vertex-edge dominating sets.",
+      "credit": "Yasemin Büyükçolak and Kirsti Kuenzel proposed this conjecture in the concluding remarks of Girth Bounds for Well-ve-Covered Graphs and proved the preceding bound in the same paper.",
+      "motivation": "The paper bounds the girth of connected well-ve-covered graphs of minimum degree at least three by seven. The authors ask whether the bound can be lowered to six.",
+      "statement": "There is no finite, simple, undirected, connected well-ve-covered graph $G$ with minimum degree $\\delta(G)\\ge 3$ and girth $g(G)=7$.",
+      "title": "Büyükçolak and Kuenzel’s conjecture on well-ve-covered graphs of girth seven"
+    },
+    "zh": {
+      "contribution": "形式命题用存在一个长度为七的圈且不存在更短的圈来表达围长恰为七，并按包含极小的独立顶点边支配集的共同基数刻画良好顶点边覆盖性。",
+      "credit": "Yasemin Büyükçolak 与 Kirsti Kuenzel 在《良好顶点边覆盖图的围长界》的结语中提出该猜想，并在同一篇论文中证明了围长至多为七的上界。",
+      "motivation": "论文证明最小度至少为三的连通良好顶点边覆盖图的围长至多为七。作者进一步问，这一上界能否降到六。",
+      "statement": "不存在最小度 $\\delta(G)\\ge 3$、围长 $g(G)=7$ 的有限简单无向连通良好顶点－边覆盖图 $G$。",
+      "title": "Büyükçolak 与 Kuenzel 关于围长为七的良好顶点－边覆盖图的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-142329-7801-NoWellVECoveredGraphOfGirthSevenAndMinimumDegreeThree",
+  "review_scope": {
+    "boundary_cases": "The seven-cycle excludes forests and the empty graph. Longer cycles are allowed, and the degree bound allows vertices of degree exactly three.",
+    "correspondence": {
+      "conclusion": "The conjecture states that the conjunction of these properties is impossible for every finite simple undirected graph.",
+      "correspondence": "Finite labels represent every finite graph up to isomorphism. Edge witnesses, subset equality, cardinality equality, distinct neighbors and cycles preserve the respective conditions.",
+      "definitions": "The preliminaries define the graph domain, closed neighborhoods, vertex-edge domination, inclusion minimality, well-ve-coveredness through common cardinality, and girth as the shortest cycle length.",
+      "hypotheses": "A witness graph is connected and well-ve-covered, has at least three distinct neighbors at each vertex, has a seven-cycle and has no shorter cycle.",
+      "reviewer": "site-review-ogksa30Y0879VV2ArTpamX2OSEOytij7RpuCaZSCZHk",
+      "scope": "The target includes both subclasses distinguished in the paper’s table. The separate girth-eight conjecture has a different degree threshold and its own problem record.",
+      "source_statement": "Conjecture Five dot Six excludes a connected well-ve-covered graph of minimum degree at least three and girth exactly seven under the graph convention in Section Two."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the other predicates locally. The written upper bound and fixed upstream path replacement explain the remaining proof scope.",
+    "domains": "The size runs over all natural numbers. Each graph uses that finite vertex type, and the selected sets are finite subsets of the same type.",
+    "nonvacuity": "A witness would have actual vertices and edges. Minimizing edge domination inside a maximal independent set produces a qualifying set for the common-cardinality comparison.",
+    "preparer": "site-publication-471240338dffb597b20bcdbb303565bf891cae8c",
+    "reviewer": "site-review-ogksa30Y0879VV2ArTpamX2OSEOytij7RpuCaZSCZHk",
+    "source_sha256": "4f2fb51cf5bc49c850bba0bad7e3e48c40375583878bc4601012bdf5129cd49b",
+    "target_digest": "7ceb9176e9f26cecfbd943efa6c1e378886c0c1f81ae92859c4967f0fb7bde3b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yasemin Büyükçolak",
+      "Kirsti Kuenzel"
+    ],
+    "locator": "Section Five, Concluding Remarks, Conjecture Five dot Six, printed page twenty.",
+    "path": "README.md",
+    "prior_credit": "Yasemin Büyükçolak and Kirsti Kuenzel proposed the conjecture after proving the upper bound of seven under the same minimum-degree condition in Theorem Three dot Nine.",
+    "revision": "471240338dffb597b20bcdbb303565bf891cae8c",
+    "sha256": "4f2fb51cf5bc49c850bba0bad7e3e48c40375583878bc4601012bdf5129cd49b"
+  },
+  "source_digest": "4f2fb51cf5bc49c850bba0bad7e3e48c40375583878bc4601012bdf5129cd49b",
+  "sources": {
+    "README.md": {
+      "sha256": "4f2fb51cf5bc49c850bba0bad7e3e48c40375583878bc4601012bdf5129cd49b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n  let veDominating (D : Finset (Fin n)) : Prop :=\n    ∀ u v : Fin n, G.Adj u v →\n      ∃ d ∈ D, (d = u ∨ G.Adj u d) ∨ (d = v ∨ G.Adj v d)\n  let minimalIndependentVE (D : Finset (Fin n)) : Prop :=\n    G.IsIndepSet (D : Set (Fin n)) ∧ veDominating D ∧\n      ∀ E : Finset (Fin n), E ⊆ D → veDominating E → E = D\n  let wellVECovered : Prop :=\n    ∀ D E : Finset (Fin n), minimalIndependentVE D → minimalIndependentVE E → D.card = E.card\n  let minimumDegreeAtLeastThree : Prop :=\n    ∀ v : Fin n, ∃ x y z : Fin n,\n      G.Adj v x ∧ G.Adj v y ∧ G.Adj v z ∧ x ≠ y ∧ x ≠ z ∧ y ≠ z\n  let hasCycleOfLength (k : ℕ) : Prop :=\n    ∃ v : Fin n, ∃ c : G.Walk v v, c.IsCycle ∧ c.length = k\n  ¬ (G.Connected ∧ wellVECovered ∧ minimumDegreeAtLeastThree ∧\n    hasCycleOfLength 7 ∧ ∀ k : ℕ, k < 7 → ¬ hasCycleOfLength k)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "7ceb9176e9f26cecfbd943efa6c1e378886c0c1f81ae92859c4967f0fb7bde3b"
+  },
+  "target_id": "proposition"
+}
