@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-142329-7801-NoWellVECoveredGraphOfGirthSevenAndMinimumDegreeThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "There is no finite, simple, undirected, connected well-ve-covered graph $G$ with minimum degree $\\delta(G)\\ge 3$ and girth $g(G)=7$.",
+          "title": "Büyükçolak and Kuenzel’s conjecture on well-ve-covered graphs of girth seven",
+          "value": "The conjecture asks whether the general girth bound for connected well-ve-covered graphs of minimum degree at least three can be lowered from seven to six."
+        },
+        "zh": {
+          "statement": "不存在最小度 $\\delta(G)\\ge 3$、围长 $g(G)=7$ 的有限简单无向连通良好顶点－边覆盖图 $G$。",
+          "title": "Büyükçolak 与 Kuenzel 关于围长为七的良好顶点－边覆盖图的猜想",
+          "value": "该猜想问最小度至少为三的连通良好顶点－边覆盖图的围长一般上界能否从七降到六。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yasemin Büyükçolak",
+          "Kirsti Kuenzel"
+        ],
+        "locator": "Section Five, Concluding Remarks, Conjecture Five dot Six, printed page twenty.",
+        "path": "README.md",
+        "prior_credit": "Yasemin Büyükçolak and Kirsti Kuenzel proposed the conjecture after proving the upper bound of seven under the same minimum-degree condition in Theorem Three dot Nine.",
+        "revision": "471240338dffb597b20bcdbb303565bf891cae8c",
+        "sha256": "4f2fb51cf5bc49c850bba0bad7e3e48c40375583878bc4601012bdf5129cd49b"
+      },
+      "state": "preparing",
+      "target_digest": "7ceb9176e9f26cecfbd943efa6c1e378886c0c1f81ae92859c4967f0fb7bde3b"
+    }
+  }
 }
